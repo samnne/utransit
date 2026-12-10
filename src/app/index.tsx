@@ -10,9 +10,7 @@ import { Header } from "../components/Header";
 export default function App() {
   const [realtime, setRealtime] = useState<Bus[]>([]);
   const [showModal, setShowModal] = useState(false);
-  const [location, setLocation] = useState<Location.LocationObject | null>(
-    null,
-  );
+  const [location, setLocation] = useState<Location.LocationObject | null>(null);
   const [fetchedBus, setFetchedBus] = useState<BusSchedule>();
 
   const groups = useMemo(
@@ -95,17 +93,12 @@ export default function App() {
     : null;
 
   return (
-    <View className="flex-1 items-center bg-background">
+    <View className="flex-1 items-center bg-text">
       <Header onRefresh={fetchRealTime} />
 
       <ScrollView className="bg-accent w-full flex-1">
         {groups.map((group) => (
-          <BusGroup
-            key={group.key}
-            group={group}
-            location={userLocation}
-            onSelectBus={fetchBus}
-          />
+          <BusGroup key={group.key} group={group} location={userLocation} onSelectBus={fetchBus} />
         ))}
       </ScrollView>
 

@@ -14,14 +14,11 @@ export function Header({ onRefresh }: HeaderProps) {
   return (
     <>
       <SafeAreaView className="w-full h-4/10 items-center">
-        <Text className="text-4xl font-bold text-accent1">uTransit</Text>
+        <Text className="text-4xl font-bold text-accent">uTransit</Text>
       </SafeAreaView>
 
       <View className="bg-secondary flex-row w-9/10 h-18 gap-2 items-center sticky top-5 z-10 rounded-3xl p-4">
-        <SymbolView
-          name={"magnifyingglass"}
-          tintColor={theme.light.background}
-        />
+        <SymbolView name={"magnifyingglass"} tintColor={theme.light.background} />
         <Text className="text-background text-2xl flex-1">Where To</Text>
 
         <TouchableOpacity onPress={onRefresh}>
